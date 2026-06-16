@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMASTI - Himpunan Mahasiswa Sistem Informasi</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B2540',
+                        accent: '#4C5876',
+                        light: '#C8CDD3',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #1B2540;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8CDD3; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4C5876; 
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+        .fade-in.active {
+            opacity: 1;
+        }
+
+        /* Image hover effects */
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        .img-hover-zoom img {
+            transition: transform 0.7s ease;
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Horizontal Scroll Snap for Gallery */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Modal Overlay */
+        #modal-overlay {
+            backdrop-filter: blur(5px);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Timeline specific */
+        .timeline-line {
+            transition: height 1s ease-out;
+        }
+
+        /* Futuristic Background Pattern */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-transparent text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- Placeholder for Logo -->
+                <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white transition-colors duration-300">
+                    <i class="ph ph-hexagon text-2xl group-hover:text-primary transition-colors duration-300"></i>
+                </div>
+                <span class="font-bold text-xl tracking-wider">HIMASTI</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#tentang" class="hover:text-light transition-colors">Tentang</a>
+                <a href="#kabinet" class="hover:text-light transition-colors">Kabinet</a>
+                <a href="#divisi" class="hover:text-light transition-colors">Divisi</a>
+                <a href="#program" class="hover:text-light transition-colors">Program</a>
+                <a href="#kontak" class="hover:text-light transition-colors">Kontak</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl focus:outline-none">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-primary">
+        <!-- Background Image with Parallax effect via CSS -->
+        <div class="absolute inset-0 z-0">
+            <!-- Using Unsplash for professional placeholder -->
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Kabinet HIMASTI" 
+                 class="w-full h-full object-cover object-center opacity-40">
+            <!-- Gradient Overlay: Darker & Futuristic -->
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/60 to-primary/95"></div>
+            <!-- Futuristic Grid Pattern -->
+            <div class="absolute inset-0 bg-grid-pattern opacity-50"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mt-20">
+            
+            <!-- Dual Logo Presentation -->
+            <div class="reveal fade-up flex justify-center items-center gap-4 sm:gap-8 mb-10">
+                <!-- HIMA Logo Box -->
+                <div class="group relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 flex items-center justify-center shadow-2xl p-2">
+                        <!-- Ganti ikon ini dengan tag <img> untuk logo asli HIMASTI -->
+                        <i class="ph-light ph-hexagon text-4xl sm:text-5xl text-white"></i>
+                        <!-- <img src="path-to-logo-hima.png" alt="Logo HIMASTI" class="w-full h-full object-contain"> -->
+                    </div>
+                    <p class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-[10px] font-medium tracking-widest text-light/70 uppercase whitespace-nowrap">HIMASTI</p>
+                </div>
+
+                <!-- Connect Line -->
+                <div class="hidden sm:flex items-center justify-center w-12 opacity-50">
+                    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-white to-transparent"></div>
+                    <i class="ph-light ph-x text-white text-xs absolute"></i>
+                </div>
+
+                <!-- Cabinet Logo Box -->
+                <div class="group relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-accent to-light rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 flex items-center justify-center shadow-2xl p-2">
+                        <!-- Ganti ikon ini dengan tag <img> untuk logo asli Kabinet -->
+                        <i class="ph-light ph-rocket text-4xl sm:text-5xl text-white"></i>
+                        <!-- <img src="path-to-logo-kabinet.png" alt="Logo Kabinet" class="w-full h-full object-contain"> -->
+                    </div>
+                    <p class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-[10px] font-medium tracking-widest text-light/70 uppercase whitespace-nowrap">Kabinet</p>
+                </div>
+            </div>
+
+            <!-- Typography Header -->
+            <div class="reveal reveal-delay-1 mb-8 mt-12">
+                <div class="inline-block px-5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6">
+                    <p class="text-light tracking-[0.25em] text-xs font-semibold uppercase">Periode 2025/2026</p>
+                </div>
+                <h1 class="text-white text-5xl sm:text-6xl md:text-8xl font-light tracking-tight mb-4 leading-tight">
+                    Kabinet <br class="sm:hidden">
+                    <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-light to-accent">Eksplorasi</span>
+                </h1>
+                <h2 class="text-lg md:text-2xl text-white/80 font-light italic mt-6 mb-8 max-w-3xl mx-auto">
+                    "Tempat ide berkembang, kolaborasi dimulai, dan perubahan diciptakan."
+                </h2>
+            </div>
+            
+            <p class="reveal reveal-delay-2 text-light/70 md:text-lg max-w-2xl mx-auto mb-12 font-inter leading-relaxed">
+                Bersama membangun ruang bagi mahasiswa Sistem Informasi untuk belajar, berkarya, dan memberikan kontribusi nyata melalui teknologi.
+            </p>
+            
+            <!-- Futuristic Buttons -->
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="#tentang" class="w-full sm:w-auto px-8 py-4 bg-white text-primary rounded-full font-medium hover:bg-gray-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Mengenal HIMASTI
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <a href="#perjalanan" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/30 text-white rounded-full font-medium hover:bg-white/10 transition-all backdrop-blur-md flex items-center justify-center gap-2">
+                    Jelajahi Perjalanan
+                    <i class="ph ph-compass"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator (Futuristic Style) -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center opacity-70">
+            <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent overflow-hidden relative">
+                <div class="w-full h-1/2 bg-white absolute top-0 animate-[float_2s_ease-in-out_infinite]"></div>
+            </div>
+            <span class="text-white/50 text-[10px] tracking-[0.3em] uppercase mt-4">Scroll</span>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TENTANG HIMASTI -->
+    <section id="tentang" class="py-24 md:py-32 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+                <!-- Left: Photo -->
+                <div class="reveal img-hover-zoom rounded-3xl overflow-hidden aspect-[4/5] md:aspect-square relative shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=2070&auto=format&fit=crop" alt="Kegiatan HIMASTI" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Right: Text -->
+                <div class="reveal reveal-delay-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[1px] w-12 bg-accent"></div>
+                        <h2 class="text-3xl md:text-5xl font-light tracking-tight text-primary">Tentang Kami</h2>
+                    </div>
+                    
+                    <div class="space-y-6 text-gray-600 font-inter text-lg leading-relaxed">
+                        <p>
+                            <strong class="text-primary font-semibold">HIMASTI</strong> merupakan organisasi kemahasiswaan yang menjadi wadah bagi mahasiswa Sistem Informasi untuk belajar, berkembang, dan berkolaborasi dalam lingkungan yang aktif serta suportif.
+                        </p>
+                        <p>
+                            Melalui berbagai program kerja dan kegiatan, HIMASTI berkomitmen untuk mengembangkan kemampuan akademik, kepemimpinan, kreativitas, serta memperkuat rasa kebersamaan antar mahasiswa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center pt-12 border-t border-gray-100">
+                <div class="reveal">
+                    <h3 class="text-5xl md:text-6xl font-light text-primary mb-2"><span class="counter" data-target="50">0</span>+</h3>
+                    <p class="text-sm font-medium text-accent uppercase tracking-wider">Anggota Aktif</p>
+                </div>
+                <div class="reveal reveal-delay-1">
+                    <h3 class="text-5xl md:text-6xl font-light text-primary mb-2"><span class="counter" data-target="15">0</span>+</h3>
+                    <p class="text-sm font-medium text-accent uppercase tracking-wider">Proker Terlaksana</p>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <h3 class="text-5xl md:text-6xl font-light text-primary mb-2"><span class="counter" data-target="20">0</span>+</h3>
+                    <p class="text-sm font-medium text-accent uppercase tracking-wider">Kegiatan & Dev</p>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <h3 class="text-5xl md:text-6xl font-light text-primary mb-2"><span class="counter" data-target="10">0</span>+</h3>
+                    <p class="text-sm font-medium text-accent uppercase tracking-wider">Kolaborasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: VISI & MISI -->
+    <section class="py-24 md:py-32 bg-primary text-white px-6 md:px-12 relative overflow-hidden">
+        <!-- Decorative abstract shape -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-24 relative z-10">
+            <!-- Visi -->
+            <div class="reveal fade-in">
+                <h2 class="text-4xl md:text-6xl font-light mb-8 text-light/80">Visi</h2>
+                <p class="text-2xl md:text-3xl leading-snug font-light">
+                    "Menjadi wadah esensial yang <span class="font-semibold text-white">adaptif</span> dan <span class="font-semibold text-white">inovatif</span> dalam membentuk mahasiswa Sistem Informasi yang berkarakter, kompeten, dan berdampak."
+                </p>
+            </div>
+
+            <!-- Misi -->
+            <div class="reveal fade-in reveal-delay-1">
+                <h2 class="text-4xl md:text-6xl font-light mb-12 text-light/80">Misi</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6 items-start group">
+                        <span class="text-3xl font-light text-accent group-hover:text-white transition-colors">01</span>
+                        <p class="font-inter text-lg text-light/90 pt-1 group-hover:text-white transition-colors">Membangun lingkungan organisasi yang aktif, inklusif, dan saling mendukung.</p>
+                    </div>
+                    <div class="flex gap-6 items-start group">
+                        <span class="text-3xl font-light text-accent group-hover:text-white transition-colors">02</span>
+                        <p class="font-inter text-lg text-light/90 pt-1 group-hover:text-white transition-colors">Mengembangkan potensi mahasiswa melalui kegiatan akademik maupun non-akademik.</p>
+                    </div>
+                    <div class="flex gap-6 items-start group">
+                        <span class="text-3xl font-light text-accent group-hover:text-white transition-colors">03</span>
+                        <p class="font-inter text-lg text-light/90 pt-1 group-hover:text-white transition-colors">Menjadi ruang untuk berkreasi, berinovasi, dan menyampaikan gagasan.</p>
+                    </div>
+                    <div class="flex gap-6 items-start group">
+                        <span class="text-3xl font-light text-accent group-hover:text-white transition-colors">04</span>
+                        <p class="font-inter text-lg text-light/90 pt-1 group-hover:text-white transition-colors">Meningkatkan kolaborasi dengan berbagai pihak untuk menciptakan dampak yang lebih luas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: STRUKTUR ORGANISASI (GENERAL) -->
+    <section id="kabinet" class="py-24 md:py-32 px-6 md:px-12 bg-[#F9FAFB] relative overflow-hidden">
+        <!-- Background Logo Watermark (Sesuai Referensi) -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none z-0">
+            <i class="ph-fill ph-hexagon text-[40rem]"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto text-center mb-16 reveal relative z-10">
+            <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary mb-6">Struktur Kabinet</h2>
+            <p class="text-gray-600 font-inter max-w-2xl mx-auto text-lg">
+                Gambaran umum hierarki kepengurusan HIMASTI periode 2025/2026.
+            </p>
+        </div>
+
+        <!-- Bagan Struktur (Tree Diagram) -->
+        <div class="max-w-6xl mx-auto overflow-x-auto hide-scrollbar reveal reveal-delay-1 relative z-10 pb-10">
+            <div class="min-w-[800px] flex flex-col items-center pt-8">
+                
+                <!-- SUPERINTI AREA -->
+                <div class="relative w-full flex flex-col items-center border-2 border-dashed border-accent/30 rounded-3xl p-8 pt-12 mt-4 bg-white/50 backdrop-blur-sm">
+                    <span class="absolute -top-4 left-8 bg-[#F9FAFB] px-4 text-sm font-bold text-accent tracking-widest uppercase">Superinti</span>
+                    
+                    <!-- Ketua Umum -->
+                    <div class="bg-primary text-white px-8 py-3 rounded-xl font-medium shadow-lg z-10 border border-primary/20">
+                        Ketua Umum
+                    </div>
+                    
+                    <!-- Line down -->
+                    <div class="w-px h-8 bg-accent/40"></div>
+                    
+                    <!-- Wakil Ketua -->
+                    <div class="bg-accent text-white px-8 py-3 rounded-xl font-medium shadow-md z-10 border border-white/10">
+                        Wakil Ketua Umum
+                    </div>
+
+                    <!-- Line down & Horizontal Split for Sek/Ben -->
+                    <div class="w-px h-8 bg-accent/40"></div>
+                    <div class="w-[60%] h-px bg-accent/40"></div>
+                    
+                    <!-- Sek & Ben Row -->
+                    <div class="w-[60%] flex justify-between relative mt-[-1px]">
+                        <div class="flex flex-col items-center">
+                            <div class="w-px h-8 bg-accent/40"></div>
+                            <div class="bg-white text-primary px-6 py-3 rounded-xl font-medium shadow-md border border-gray-100 text-sm">
+                                Sekretaris Umum
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-px h-8 bg-accent/40"></div>
+                            <div class="bg-white text-primary px-6 py-3 rounded-xl font-medium shadow-md border border-gray-100 text-sm">
+                                Bendahara Umum
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line connecting Superinti to Departemen -->
+                <div class="w-px h-12 bg-accent/40"></div>
+                <!-- Horizontal split for Departemen -->
+                <div class="w-[90%] h-px bg-accent/40"></div>
+
+                <!-- Departemen Row -->
+                <div class="w-[90%] flex justify-between relative mt-[-1px]">
+                    
+                    <!-- Internal -->
+                    <div class="flex flex-col items-center w-1/4 px-2">
+                        <div class="w-px h-8 bg-accent/40"></div>
+                        <div class="bg-primary text-white px-4 py-3 rounded-xl font-medium shadow-md w-full text-center text-sm mb-4">
+                            Dept. Internal
+                        </div>
+                        <!-- Sub-divisi -->
+                        <div class="space-y-2 w-full">
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Kemahasiswaan</div>
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Hubungan Mahasiswa</div>
+                        </div>
+                    </div>
+
+                    <!-- RDK -->
+                    <div class="flex flex-col items-center w-1/4 px-2">
+                        <div class="w-px h-8 bg-accent/40"></div>
+                        <div class="bg-primary text-white px-4 py-3 rounded-xl font-medium shadow-md w-full text-center text-sm mb-4">
+                            Dept. RDK
+                        </div>
+                        <!-- Sub-divisi -->
+                        <div class="space-y-2 w-full">
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Pendidikan & IT</div>
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Riset Data</div>
+                        </div>
+                    </div>
+
+                    <!-- PSDA -->
+                    <div class="flex flex-col items-center w-1/4 px-2">
+                        <div class="w-px h-8 bg-accent/40"></div>
+                        <div class="bg-primary text-white px-4 py-3 rounded-xl font-medium shadow-md w-full text-center text-sm mb-4">
+                            Dept. PSDA
+                        </div>
+                        <!-- Sub-divisi -->
+                        <div class="space-y-2 w-full">
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Akademik</div>
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Kaderisasi</div>
+                        </div>
+                    </div>
+
+                    <!-- Eksternal -->
+                    <div class="flex flex-col items-center w-1/4 px-2">
+                        <div class="w-px h-8 bg-accent/40"></div>
+                        <div class="bg-primary text-white px-4 py-3 rounded-xl font-medium shadow-md w-full text-center text-sm mb-4">
+                            Dept. Eksternal
+                        </div>
+                        <!-- Sub-divisi -->
+                        <div class="space-y-2 w-full">
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Intrakampus</div>
+                            <div class="bg-white text-gray-600 px-3 py-2 rounded-lg text-xs text-center border border-gray-200 shadow-sm">Media Informasi</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PROFIL PENGURUS & DIVISI -->
+    <section id="divisi" class="py-24 md:py-32 px-6 md:px-12 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto mb-12 text-center reveal">
+            <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary mb-4">Profil Divisi</h2>
+            <div class="h-1 w-20 bg-accent mx-auto rounded-full mb-12"></div>
+            
+            <!-- Tabs Navigation -->
+            <div class="flex justify-start md:justify-center overflow-x-auto hide-scrollbar gap-2 md:gap-4 pb-4">
+                <button onclick="switchTab('tab-superinti')" id="btn-tab-superinti" class="tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all whitespace-nowrap bg-primary text-white shadow-md">
+                    <i class="ph-fill ph-crown mr-2"></i> Superinti
+                </button>
+                <button onclick="switchTab('tab-internal')" id="btn-tab-internal" class="tab-btn px-6 py-3 rounded-full border border-gray-200 text-gray-500 hover:border-primary hover:text-primary text-sm font-semibold transition-all whitespace-nowrap bg-white">
+                    <i class="ph-fill ph-users mr-2"></i> Internal
+                </button>
+                <button onclick="switchTab('tab-rdk')" id="btn-tab-rdk" class="tab-btn px-6 py-3 rounded-full border border-gray-200 text-gray-500 hover:border-primary hover:text-primary text-sm font-semibold transition-all whitespace-nowrap bg-white">
+                    <i class="ph-fill ph-lightbulb mr-2"></i> RDK
+                </button>
+                <button onclick="switchTab('tab-psda')" id="btn-tab-psda" class="tab-btn px-6 py-3 rounded-full border border-gray-200 text-gray-500 hover:border-primary hover:text-primary text-sm font-semibold transition-all whitespace-nowrap bg-white">
+                    <i class="ph-fill ph-trend-up mr-2"></i> PSDA
+                </button>
+                <button onclick="switchTab('tab-eksternal')" id="btn-tab-eksternal" class="tab-btn px-6 py-3 rounded-full border border-gray-200 text-gray-500 hover:border-primary hover:text-primary text-sm font-semibold transition-all whitespace-nowrap bg-white">
+                    <i class="ph-fill ph-globe-hemisphere-west mr-2"></i> Eksternal
+                </button>
+            </div>
+        </div>
+
+        <!-- TABS CONTENT AREA -->
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- TAB: INTERNAL (Default view for preview matching the screenshot) -->
+            <div id="tab-internal" class="tab-content reveal animation-fade-in block">
+                
+                <!-- Top Layout: Group Photos & Kadept -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 items-center mb-16">
+                    <!-- Left Group Photos -->
+                    <div class="space-y-4 hidden md:block">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" class="w-full aspect-video object-cover rounded-2xl shadow-sm filter grayscale hover:grayscale-0 transition-all duration-500" alt="Group 1">
+                        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop" class="w-full aspect-video object-cover rounded-2xl shadow-sm filter grayscale hover:grayscale-0 transition-all duration-500" alt="Group 2">
+                    </div>
+                    
+                    <!-- Center: Kepala Departemen -->
+                    <div class="flex flex-col items-center text-center px-4">
+                        <div class="relative p-2 rounded-[2rem] border border-gray-100 bg-white shadow-xl mb-6 group">
+                            <div class="overflow-hidden rounded-[1.5rem] w-64 h-[22rem] md:w-72 md:h-[26rem] relative">
+                                <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Kadept Internal">
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-primary mb-2">M. Naufal Widi</h3>
+                        <p class="text-accent font-medium tracking-wide uppercase text-sm">Kepala Dept. Internal</p>
+                    </div>
+
+                    <!-- Right Group Photos -->
+                    <div class="space-y-4 hidden md:block">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800&auto=format&fit=crop" class="w-full aspect-video object-cover rounded-2xl shadow-sm filter grayscale hover:grayscale-0 transition-all duration-500" alt="Group 3">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" class="w-full aspect-video object-cover rounded-2xl shadow-sm filter grayscale hover:grayscale-0 transition-all duration-500" alt="Group 4">
+                    </div>
+                </div>
+
+                <!-- Bottom Layout: Staff Carousel -->
+                <div class="relative w-full">
+                    <h4 class="text-center text-lg font-semibold text-gray-400 mb-6 uppercase tracking-widest">Anggota Divisi</h4>
+                    
+                    <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 hide-scrollbar pb-10 pt-4 px-6 md:px-0 cursor-grab active:cursor-grabbing slider-container">
+                        
+                        <!-- Card Staff 1 -->
+                        <div class="snap-center shrink-0 w-[260px] relative group perspective-1000">
+                            <div class="w-full h-[360px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white relative transition-transform duration-500 group-hover:-translate-y-3">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Staff 1">
+                                <!-- Banner Info -->
+                                <div class="absolute bottom-0 left-0 right-0 bg-white p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h5 class="text-lg font-bold text-primary mb-1">Satria Febry A.</h5>
+                                    <div class="flex items-center gap-2">
+                                        <i class="ph-fill ph-shield-star text-accent text-sm"></i>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-wider">Staff Ahli KMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Staff 2 -->
+                        <div class="snap-center shrink-0 w-[260px] relative group perspective-1000">
+                            <div class="w-full h-[360px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white relative transition-transform duration-500 group-hover:-translate-y-3">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Staff 2">
+                                <div class="absolute bottom-0 left-0 right-0 bg-white p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h5 class="text-lg font-bold text-primary mb-1">Celsyka Zahra S.</h5>
+                                    <div class="flex items-center gap-2">
+                                        <i class="ph-fill ph-shield-star text-accent text-sm"></i>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-wider">Staff Ahli KMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Staff 3 -->
+                        <div class="snap-center shrink-0 w-[260px] relative group perspective-1000">
+                            <div class="w-full h-[360px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white relative transition-transform duration-500 group-hover:-translate-y-3">
+                                <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Staff 3">
+                                <div class="absolute bottom-0 left-0 right-0 bg-white p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h5 class="text-lg font-bold text-primary mb-1">Naufal Thafhan</h5>
+                                    <div class="flex items-center gap-2">
+                                        <i class="ph-fill ph-users text-accent text-sm"></i>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-wider">Staff KMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Staff 4 -->
+                        <div class="snap-center shrink-0 w-[260px] relative group perspective-1000">
+                            <div class="w-full h-[360px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white relative transition-transform duration-500 group-hover:-translate-y-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Staff 4">
+                                <div class="absolute bottom-0 left-0 right-0 bg-white p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h5 class="text-lg font-bold text-primary mb-1">Aiman Ibnu A.</h5>
+                                    <div class="flex items-center gap-2">
+                                        <i class="ph-fill ph-users text-accent text-sm"></i>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-wider">Staff KMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card Staff 5 -->
+                        <div class="snap-center shrink-0 w-[260px] relative group perspective-1000">
+                            <div class="w-full h-[360px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white relative transition-transform duration-500 group-hover:-translate-y-3">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Staff 5">
+                                <div class="absolute bottom-0 left-0 right-0 bg-white p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <h5 class="text-lg font-bold text-primary mb-1">Cipto Hadi D.</h5>
+                                    <div class="flex items-center gap-2">
+                                        <i class="ph-fill ph-users text-accent text-sm"></i>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-wider">Staff KMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Drag indicator -->
+                    <div class="flex justify-center items-center gap-2 text-gray-400 text-xs font-medium uppercase tracking-widest mt-2 md:hidden">
+                        <i class="ph ph-arrows-left-right text-lg"></i> Swipe untuk melihat
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- TAB: SUPERINTI, RDK, PSDA, EKSTERNAL (Hidden by default, structured same as Internal) -->
+            <div id="tab-superinti" class="tab-content hidden animation-fade-in text-center py-20">
+                <i class="ph-light ph-crown text-6xl text-gray-300 mb-4 block"></i>
+                <h3 class="text-2xl font-bold text-primary mb-2">Superinti</h3>
+                <p class="text-gray-500">Konten departemen Superinti (Dapat diisi layout yang sama).</p>
+            </div>
+            <div id="tab-rdk" class="tab-content hidden animation-fade-in text-center py-20">
+                <i class="ph-light ph-lightbulb text-6xl text-gray-300 mb-4 block"></i>
+                <h3 class="text-2xl font-bold text-primary mb-2">Departemen RDK</h3>
+                <p class="text-gray-500">Konten departemen Riset dan Keprofesian.</p>
+            </div>
+            <div id="tab-psda" class="tab-content hidden animation-fade-in text-center py-20">
+                <i class="ph-light ph-trend-up text-6xl text-gray-300 mb-4 block"></i>
+                <h3 class="text-2xl font-bold text-primary mb-2">Departemen PSDA</h3>
+                <p class="text-gray-500">Konten departemen Pengembangan Sumber Daya Anggota.</p>
+            </div>
+            <div id="tab-eksternal" class="tab-content hidden animation-fade-in text-center py-20">
+                <i class="ph-light ph-globe-hemisphere-west text-6xl text-gray-300 mb-4 block"></i>
+                <h3 class="text-2xl font-bold text-primary mb-2">Departemen Eksternal</h3>
+                <p class="text-gray-500">Konten departemen Eksternal dan Relasi.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: PERJALANAN HIMASTI -->
+    <section id="perjalanan" class="py-24 md:py-32 px-6 md:px-12 bg-primary text-white">
+        <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-light tracking-tight text-white mb-6">Perjalanan Kami</h2>
+            <p class="text-light/80 font-inter text-lg">
+                "Setiap langkah yang kami ambil menjadi bagian dari cerita, pembelajaran, dan perkembangan HIMASTI."
+            </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto relative">
+            <!-- Central Line -->
+            <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-white/20 transform md:-translate-x-1/2"></div>
+            
+            <!-- Timeline Item 1 -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 reveal">
+                <!-- Dot -->
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-primary transform -translate-x-1/2 mt-1 md:mt-0 z-10"></div>
+                
+                <div class="w-full md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-12">
+                    <div class="text-accent font-bold tracking-wider text-sm mb-1">Maret 2025</div>
+                    <h4 class="text-xl font-semibold mb-2">Pelantikan Pengurus</h4>
+                    <p class="text-light/70 font-inter text-sm">Awal mula perjalanan Kabinet Eksplorasi dengan semangat baru untuk membawa perubahan.</p>
+                </div>
+                <div class="hidden md:block w-5/12">
+                    <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=600&auto=format&fit=crop" class="rounded-xl w-3/4 object-cover aspect-video shadow-lg" alt="Pelantikan">
+                </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 reveal">
+                <!-- Dot -->
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-primary transform -translate-x-1/2 mt-1 md:mt-0 z-10"></div>
+                
+                <div class="hidden md:flex w-5/12 justify-end pr-12">
+                     <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop" class="rounded-xl w-3/4 object-cover aspect-video shadow-lg" alt="Upgrading">
+                </div>
+                <div class="w-full md:w-5/12 pl-12 md:pl-12">
+                    <div class="text-accent font-bold tracking-wider text-sm mb-1">April 2025</div>
+                    <h4 class="text-xl font-semibold mb-2">Upgrading & Bonding</h4>
+                    <p class="text-light/70 font-inter text-sm">Kegiatan internal untuk mempererat tali persaudaraan dan meningkatkan kapasitas pengurus.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between reveal">
+                <!-- Dot -->
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-primary transform -translate-x-1/2 mt-1 md:mt-0 z-10 shadow-[0_0_15px_rgba(255,255,255,0.5)]"></div>
+                
+                <div class="w-full md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-12">
+                    <div class="text-white font-bold tracking-wider text-sm mb-1 animate-pulse">Sedang Berjalan</div>
+                    <h4 class="text-xl font-semibold mb-2 text-white">IT Fest & Seminar Nasional</h4>
+                    <p class="text-light/70 font-inter text-sm">Program kerja terbesar HIMASTI tahun ini, menghadirkan pembicara ahli di bidang teknologi.</p>
+                </div>
+                <div class="hidden md:block w-5/12">
+                    <div class="rounded-xl w-3/4 aspect-video bg-white/5 border border-white/10 flex items-center justify-center">
+                        <i class="ph ph-image text-3xl text-white/30"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 7: PROGRAM KERJA & GALERI -->
+    <section id="program" class="py-24 md:py-32 px-6 md:px-12 bg-gray-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary mb-4">Cerita di Balik<br>Setiap Kegiatan</h2>
+            <p class="text-gray-600 font-inter max-w-2xl text-lg mt-4">
+                "Setiap program kerja bukan hanya sebuah agenda, tetapi ruang untuk belajar, berkolaborasi, dan menciptakan pengalaman yang bermakna."
+            </p>
+        </div>
+
+        <!-- Horizontal Scroll Container -->
+        <div class="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x-mandatory hide-scrollbar pl-6 md:pl-0 max-w-7xl mx-auto cursor-grab active:cursor-grabbing" id="gallery-container">
+            
+            <!-- Item 1 -->
+            <div class="min-w-[85vw] md:min-w-[600px] snap-center bg-white rounded-3xl p-6 shadow-sm border border-gray-100 reveal transition-transform hover:-translate-y-2">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <div class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Workshop Series</div>
+                        <h3 class="text-2xl font-semibold text-primary">UI/UX Design Masterclass</h3>
+                    </div>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                        <i class="ph ph-arrow-up-right"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 h-64">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-2xl" alt="UIUX 1">
+                    <div class="grid grid-rows-2 gap-3">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-xl" alt="UIUX 2">
+                        <div class="relative rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="UIUX 3">
+                            <div class="absolute inset-0 bg-primary/60 flex items-center justify-center">
+                                <span class="text-white font-medium">+12 Foto</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="min-w-[85vw] md:min-w-[600px] snap-center bg-white rounded-3xl p-6 shadow-sm border border-gray-100 reveal reveal-delay-1 transition-transform hover:-translate-y-2">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <div class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Sosial Masyarakat</div>
+                        <h3 class="text-2xl font-semibold text-primary">HIMASTI Mengajar</h3>
+                    </div>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                        <i class="ph ph-arrow-up-right"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 h-64">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-2xl" alt="Mengajar 1">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-2xl" alt="Mengajar 2">
+                </div>
+            </div>
+
+             <!-- Item 3 -->
+             <div class="min-w-[85vw] md:min-w-[600px] snap-center bg-white rounded-3xl p-6 shadow-sm border border-gray-100 reveal reveal-delay-2 transition-transform hover:-translate-y-2">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <div class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Kompetisi Internal</div>
+                        <h3 class="text-2xl font-semibold text-primary">Information System Cup</h3>
+                    </div>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                        <i class="ph ph-arrow-up-right"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 h-64">
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-2xl" alt="Cup 1">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-2xl" alt="Cup 2">
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="text-center mt-8">
+            <button class="px-8 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary hover:text-white transition-colors">
+                Lihat Semua Dokumentasi
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 8: KALENDER HIMASTI -->
+    <section class="py-24 px-6 md:px-12 bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-light text-primary mb-2">Agenda HIMASTI</h2>
+                    <p class="text-gray-500 font-inter">Jadwal kegiatan terdekat yang bisa kamu ikuti.</p>
+                </div>
+                <!-- Filter -->
+                <div class="flex gap-2 mt-6 md:mt-0 overflow-x-auto pb-2 hide-scrollbar">
+                    <button class="px-4 py-2 rounded-full bg-primary text-white text-sm whitespace-nowrap">Semua</button>
+                    <button class="px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent text-sm whitespace-nowrap">Pendidikan</button>
+                    <button class="px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-accent text-sm whitespace-nowrap">Humas</button>
+                </div>
+            </div>
+
+            <!-- Agenda List -->
+            <div class="space-y-4">
+                <!-- Agenda Item -->
+                <div class="group flex flex-col md:flex-row items-start md:items-center justify-between p-6 rounded-2xl border border-gray-100 hover:border-accent/30 hover:shadow-md transition-all reveal cursor-pointer">
+                    <div class="flex gap-6 items-center">
+                        <div class="text-center min-w-[60px]">
+                            <span class="block text-sm text-gray-500">Okt</span>
+                            <span class="block text-3xl font-light text-primary">15</span>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-blue-50 text-blue-600 text-xs rounded-full font-medium mb-2">Akan Datang</span>
+                            <h4 class="text-xl font-semibold text-primary group-hover:text-accent transition-colors">Webinar AI & Masa Depan SI</h4>
+                            <p class="text-sm text-gray-500 font-inter">Oleh: Divisi Pendidikan & Keilmuan</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 md:pl-6 hidden md:block">
+                        <i class="ph ph-arrow-right text-gray-300 group-hover:text-primary text-xl transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Agenda Item -->
+                <div class="group flex flex-col md:flex-row items-start md:items-center justify-between p-6 rounded-2xl border border-gray-100 hover:border-accent/30 hover:shadow-md transition-all reveal reveal-delay-1 cursor-pointer">
+                    <div class="flex gap-6 items-center">
+                        <div class="text-center min-w-[60px]">
+                            <span class="block text-sm text-gray-500">Okt</span>
+                            <span class="block text-3xl font-light text-primary">20</span>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-green-50 text-green-600 text-xs rounded-full font-medium mb-2">Pendaftaran Buka</span>
+                            <h4 class="text-xl font-semibold text-primary group-hover:text-accent transition-colors">Open Recruitment Anggota Muda</h4>
+                            <p class="text-sm text-gray-500 font-inter">Oleh: Pengurus Inti</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 md:mt-0 md:pl-6 hidden md:block">
+                        <i class="ph ph-arrow-right text-gray-300 group-hover:text-primary text-xl transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Agenda Item -->
+                <div class="group flex flex-col md:flex-row items-start md:items-center justify-between p-6 rounded-2xl border border-gray-100 hover:border-accent/30 hover:shadow-md transition-all reveal reveal-delay-2 opacity-60">
+                    <div class="flex gap-6 items-center">
+                        <div class="text-center min-w-[60px]">
+                            <span class="block text-sm text-gray-500">Sep</span>
+                            <span class="block text-3xl font-light text-gray-400">28</span>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-gray-100 text-gray-500 text-xs rounded-full font-medium mb-2">Selesai</span>
+                            <h4 class="text-xl font-semibold text-gray-600">Rapat Kerja Awal Tahun</h4>
+                            <p class="text-sm text-gray-500 font-inter">Oleh: Seluruh Pengurus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: KOLABORASI -->
+    <section class="py-24 md:py-32 px-6 md:px-12 bg-primary text-white relative">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            
+            <!-- Text Content -->
+            <div class="reveal">
+                <h2 class="text-4xl md:text-6xl font-light mb-6">Mari Berkolaborasi</h2>
+                <div class="w-16 h-1 bg-accent mb-8"></div>
+                <p class="text-light/90 font-inter text-lg leading-relaxed mb-8">
+                    HIMASTI terbuka untuk menjalin kerja sama dengan organisasi, komunitas, perusahaan, maupun pihak eksternal untuk menciptakan kegiatan yang memberikan manfaat dan dampak positif.
+                </p>
+                <div class="flex items-center gap-4 text-light">
+                    <i class="ph ph-handshake text-4xl"></i>
+                    <span class="font-medium">Bersama menciptakan dampak yang lebih luas.</span>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white rounded-3xl p-8 md:p-10 shadow-2xl reveal reveal-delay-1 text-primary">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alertCustom('Pesan terkirim! Kami akan segera menghubungi Anda.');">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Instansi/Organisasi</label>
+                            <input type="text" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent" placeholder="Nama instansi Anda" required>
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Penanggung Jawab</label>
+                            <input type="text" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent" placeholder="Nama lengkap" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Email</label>
+                            <input type="email" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent" placeholder="email@domain.com" required>
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">No. WhatsApp</label>
+                            <input type="tel" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent" placeholder="08..." required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Jenis Kolaborasi</label>
+                        <select class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent text-gray-700">
+                            <option>Media Partner</option>
+                            <option>Sponsorship</option>
+                            <option>Pembicara/Narasumber</option>
+                            <option>Kunjungan Industri</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Pesan Tambahan</label>
+                        <textarea rows="3" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-primary transition-colors bg-transparent resize-none" placeholder="Jelaskan detail tawaran kolaborasi..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-medium hover:bg-accent transition-colors mt-4">
+                        Ajukan Kolaborasi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: CONTACT PERSON -->
+    <section id="kontak" class="py-24 px-6 md:px-12 bg-gray-50 text-center">
+        <div class="max-w-3xl mx-auto reveal">
+            <h2 class="text-4xl font-light text-primary mb-4">Hubungi Kami</h2>
+            <p class="text-gray-500 font-inter mb-16">
+                Ingin mengenal HIMASTI lebih dekat atau memiliki pertanyaan? Kami siap terhubung dengan Anda.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <!-- CP 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex items-start gap-4 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+                        <i class="ph ph-user text-2xl text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-primary text-lg">John Smith</h4>
+                        <p class="text-sm text-accent mb-4">Ketua HIMASTI</p>
+                        <div class="space-y-2">
+                            <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="ph ph-whatsapp-logo text-lg"></i> +62 812 3456 7890
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors">
+                                <i class="ph ph-envelope-simple text-lg"></i> kahim@himasti.ac.id
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CP 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex items-start gap-4 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+                        <i class="ph ph-megaphone text-2xl text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-primary text-lg">Amanda Putri</h4>
+                        <p class="text-sm text-accent mb-4">Kepala Divisi Humas</p>
+                        <div class="space-y-2">
+                            <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="ph ph-whatsapp-logo text-lg"></i> +62 898 7654 3210
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors">
+                                <i class="ph ph-envelope-simple text-lg"></i> humas@himasti.ac.id
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-16">
+            <!-- Brand -->
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                        <i class="ph ph-hexagon text-2xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider">HIMASTI</span>
+                </div>
+                <p class="text-light/70 font-inter max-w-sm mb-6 text-sm leading-relaxed">
+                    Himpunan Mahasiswa Sistem Informasi.<br>
+                    Kabinet Eksplorasi 2025/2026.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-colors">
+                        <i class="ph ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-colors">
+                        <i class="ph ph-linkedin-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-colors">
+                        <i class="ph ph-youtube-logo text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <div>
+                <h4 class="font-semibold text-lg mb-6">Navigasi</h4>
+                <ul class="space-y-3 text-sm text-light/70 font-inter">
+                    <li><a href="#tentang" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                    <li><a href="#kabinet" class="hover:text-white transition-colors">Struktur Kabinet</a></li>
+                    <li><a href="#divisi" class="hover:text-white transition-colors">Divisi</a></li>
+                    <li><a href="#perjalanan" class="hover:text-white transition-colors">Perjalanan</a></li>
+                </ul>
+            </div>
+
+            <!-- Nav 2 -->
+            <div>
+                <h4 class="font-semibold text-lg mb-6">Informasi</h4>
+                <ul class="space-y-3 text-sm text-light/70 font-inter">
+                    <li><a href="#program" class="hover:text-white transition-colors">Dokumentasi Kegiatan</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Agenda</a></li>
+                    <li><a href="#kontak" class="hover:text-white transition-colors">Hubungi Kami</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-light/50 font-inter">
+            <p>&copy; 2026 HIMASTI Universitas. All rights reserved.</p>
+            <p class="mt-2 md:mt-0">Designed with precision.</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Modal Backdrop -->
+    <div id="modal-overlay" class="fixed inset-0 bg-primary/80 z-[60] hidden flex-items-center justify-center opacity-0 transition-opacity duration-300 px-4">
+        
+        <!-- Profile Modal Content -->
+        <div id="modal-profil" class="bg-white rounded-3xl w-full max-w-lg hidden transform scale-95 transition-transform duration-300 relative overflow-hidden">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-white/50 backdrop-blur rounded-full flex items-center justify-center text-primary z-10 hover:bg-gray-200">
+                <i class="ph ph-x"></i>
+            </button>
+            <img id="modal-img" src="" class="w-full h-64 object-cover" alt="Profile">
+            <div class="p-8 text-center">
+                <p id="modal-role" class="text-sm font-bold text-accent tracking-widest uppercase mb-1">Role</p>
+                <h3 id="modal-name" class="text-2xl font-bold text-primary mb-4">Name</h3>
+                <div class="w-10 h-1 bg-gray-200 mx-auto mb-4"></div>
+                <p id="modal-quote" class="italic text-gray-600 font-inter text-sm">"Quote"</p>
+            </div>
+        </div>
+
+        <!-- Divisi Members Modal Content -->
+        <div id="modal-divisi" class="bg-white rounded-3xl w-full max-w-3xl hidden transform scale-95 transition-transform duration-300 relative overflow-hidden flex flex-col max-h-[80vh]">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                <h3 id="modal-divisi-title" class="text-xl font-bold text-primary">Anggota Divisi</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-1">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="divisi-members-container">
+                    <!-- Javascript will populate this -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Box -->
+    <div id="custom-alert" class="fixed top-4 left-1/2 transform -translate-x-1/2 -translate-y-20 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg z-[100] transition-transform duration-300 flex items-center gap-2 font-medium text-sm">
+        <i class="ph ph-check-circle text-lg"></i>
+        <span id="custom-alert-msg">Pesan</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Scroll Reveal Animations
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // 2. Navbar Styling on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-sm');
+                navbar.classList.remove('bg-transparent', 'text-white', 'py-4');
+                navbar.classList.add('text-primary', 'py-2');
+                // Change logo text color
+                navbar.querySelector('.font-bold').classList.remove('text-white');
+                navbar.querySelector('.font-bold').classList.add('text-primary');
+                // Change menu link colors
+                const links = navbar.querySelectorAll('a:not(.font-bold)');
+                links.forEach(link => {
+                    link.classList.remove('hover:text-light');
+                    link.classList.add('text-gray-600', 'hover:text-primary');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-sm', 'text-primary', 'py-2');
+                navbar.classList.add('bg-transparent', 'text-white', 'py-4');
+                // Reset logo text color
+                navbar.querySelector('.font-bold').classList.add('text-white');
+                navbar.querySelector('.font-bold').classList.remove('text-primary');
+                // Reset menu link colors
+                const links = navbar.querySelectorAll('a:not(.font-bold)');
+                links.forEach(link => {
+                    link.classList.add('hover:text-light');
+                    link.classList.remove('text-gray-600', 'hover:text-primary');
+                });
+            }
+        });
+
+        // 3. Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Trigger counter when in view
+        let counted = false;
+        window.addEventListener('scroll', () => {
+            const statsSection = document.querySelector('.grid-cols-2.md\\:grid-cols-4');
+            if(!statsSection) return;
+            const top = statsSection.getBoundingClientRect().top;
+            if (top < window.innerHeight && !counted) {
+                animateCounters();
+                counted = true;
+            }
+        });
+
+        // 4. Modal Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalProfil = document.getElementById('modal-profil');
+        const modalDivisi = document.getElementById('modal-divisi');
+
+        function openModal(modalId, data = null) {
+            // ... (keep existing modal open code) ...
+            modalOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalOverlay.classList.add('opacity-100');
+                
+                const modal = document.getElementById(modalId);
+                if(modal) {
+                    modal.classList.remove('hidden');
+                    setTimeout(() => {
+                        modal.classList.remove('scale-95');
+                        modal.classList.add('scale-100');
+                    }, 10);
+                }
+            }, 10);
+        }
+
+        function closeModal() {
+            // ... (keep existing modal close code) ...
+            const modals = [modalProfil, modalDivisi];
+            modals.forEach(modal => {
+                if(modal) {
+                    modal.classList.remove('scale-100');
+                    modal.classList.add('scale-95');
+                }
+            });
+            
+            modalOverlay.classList.remove('opacity-100');
+            modalOverlay.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+                modals.forEach(m => { if(m) m.classList.add('hidden'); });
+            }, 300);
+        }
+
+        // Close on outside click
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 4.5 TABS LOGIC
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Reset all tab buttons style
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                el.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-500');
+            });
+            
+            // Show target tab content
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+            
+            // Highlight active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-500');
+            activeBtn.classList.add('bg-primary', 'text-white', 'shadow-md');
+        }
+
+        // 5. Custom Alert (Replacement for window.alert)
+        function alertCustom(message) {
+            const alertBox = document.getElementById('custom-alert');
+            document.getElementById('custom-alert-msg').innerText = message;
+            
+            alertBox.classList.remove('-translate-y-20');
+            alertBox.classList.add('translate-y-0');
+            
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-0');
+                alertBox.classList.add('-translate-y-20');
+            }, 3000);
+        }
+
+        // 6. Horizontal Scroll Grab
+        const sliders = document.querySelectorAll('.slider-container, #gallery-container');
+        
+        sliders.forEach(slider => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('active:cursor-grabbing');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.classList.remove('active:cursor-grabbing');
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.classList.remove('active:cursor-grabbing');
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2; // scroll-fast
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+
+    </script>
+</body>
+</html>
